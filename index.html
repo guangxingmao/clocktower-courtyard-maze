@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="迷雾中的石砌钟楼出口，拱门两侧亮着暖灯">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA8FBMVEUTICGsmG7Ht5C5qYSIeVeTh2gKGR3Uw5oRHiCXg1iyoXoAAABxaE6kjFxDRDWdk3SIfWEtMytVUjyulF97c1rcy6ASICETICESHyEUICLl0qUUHiK+sIvAr4kRHh4UISERIiISHyGnjmBdYlRXV0F/eWEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeUPTmAAAAUHRSTlP+//////////3//wD/////////////qN+xf/9K//9Li0uK/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHV6Do8AAAHhSURBVHjafVNZlqMwDLQkC/ACJoTsSS+z3P+KUzKQdL83M/oIxFVIJZfkUkpvx5Nbo0Ns7+58A+hSet8OmqaCXdNsJxcjXDbYDdn3tO99HtxG+UzutsLdFIgoeF8fU7dSPtx5wXeBfgAFWDweMewWxtHVss1A5FWJhFkKqTGHyljkA+9Vy4OZSAuLqELN8NTa7Kj3xEWVZf6tTErRGLuN0QUcCesoLFZFvCCJp7BeSTPFoCiO8mIaJOKHjTHVFJ2zBFqkZW4t2Fg48X2oLUAhEtAg3F4PlQCKjGQpqs4mE/5FIm7v14rfCVIqIRuh84QWEO1BygE5pNytyqNk8p1J6AO+gL62vZaf3GqBmBiRZAw94M7tPcmYR1N4Lb9mw5lzzpC53wiMirWFQ9SKixaNG6FHExHC20rhGlE4riWeImXFaogZsoi0Nj0VuERfcBgbtzZxUXB6zJD5inFW8utF4ap7rzHeLTGvloiQubVOy4QU1UiNQCLyG8H7ODVPu40Bf6ToSBxn4OFl9zIwJisy5ZkeEcbo/GVg6sh5b5mtGRg3+tfInZ5D60etHAzka2g7zPU69hGUrNawfb6N/Rmb8d/Fubn0+W319t9X72LLe/n38r7X7U63s/vb+p+ObymlPz2SFk0Wz/PWAAAAAElFTkSuQmCC">
-<link rel="stylesheet" href="static/d74d68dc7ab4/courtyard.css">
+<link rel="stylesheet" href="static/6b8041ae24c7/courtyard.css">
 </head>
 <body class="loading">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -30,6 +30,7 @@
 <header inert>
  <h1>钟楼庭院</h1>
  <nav aria-label="游戏设置">
+  <button id="showKeys" type="button" popovertarget="keyGuide" aria-label="键位说明" title="键位说明"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M7 15h10"/></svg></button>
   <button type="button" id="sound" aria-label="静音" aria-pressed="false" title="关闭声音">
    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 9h4l5-4v14l-5-4H3z"/>
@@ -43,12 +44,11 @@
 <section inert aria-label="庭院">
  <div id="graphicsStatus" role="status" hidden>画面恢复中</div>
  <canvas tabindex="0" id="scene" aria-label="可交互的三维迷宫"></canvas><div id="dangerEdge" aria-hidden="true"></div>
- <div id="objective">
-  <strong>找到出口</strong><span id="status"></span>
+ <div class="fieldBrief"><div id="objective"><strong>找到钟楼出口</strong><span id="status"></span></div>
+  <div class="instruments"><div class="timepiece"><small>剩余时间</small><time id="info">4:00</time></div></div>
  </div>
- <div class="instruments"><div class="timepiece"><small>剩余时间</small><time id="info">4:00</time></div></div>
  <div id="awakening" hidden>
-  <canvas id="wardClock" width="84" height="84" aria-hidden="true"></canvas><strong id="wakeTitle" role="status"></strong>
+  <span class="wakeDial" aria-hidden="true"><canvas id="wardClock" width="84" height="84"></canvas></span><strong id="wakeTitle" role="status"></strong>
   <div class="wakeScale">
 
    <div id="wakeTimer" role="timer" aria-label="距守卫苏醒"><strong id="wakeSeconds"></strong><small>秒</small></div>
@@ -88,7 +88,12 @@
   </div>
  </div>
 </section>
-<footer inert id="tips" aria-label="操作说明"><span><kbd>WASD</kbd> 跑动</span><span><kbd>Shift</kbd> 加速</span><span><kbd>左键拖动 / ← →</kbd> 转向</span><span><kbd>E</kbd> 开箱</span><span><kbd>1 – 3</kbd> 使用道具</span></footer>
+<aside id="keyGuide" popover aria-label="键位说明"><dl>
+ <div><dt>跑动</dt><dd><kbd>W A S D</kbd></dd></div><div><dt>冲刺</dt><dd><kbd>Shift</kbd></dd></div>
+ <div><dt>转向</dt><dd>左键拖动 / <kbd>← →</kbd></dd></div><div><dt>角色技能</dt><dd><kbd>F</kbd></dd></div>
+ <div><dt>开箱</dt><dd><kbd>E</kbd></dd></div><div><dt>使用道具</dt><dd><kbd>1 / 2 / 3</kbd></dd></div>
+ </dl></aside>
+<img id="relicAtlas" src="assets/field-relics.webp" alt="" hidden>
 <div id="loading" aria-labelledby="loadTitle">
  <div class="bootScenery"><img class="bootBackdrop" src="assets/gatehouse-dusk.jpg" width="1672" height="941" alt="" fetchpriority="high"></div>
  <div class="bootContent"><h2 id="loadTitle">钟楼庭院</h2>
@@ -113,8 +118,8 @@
   </div><div class="roleActions"><button id="resume" type="button">继续当前局</button><button class="primary" id="startGame" value="start" disabled><img class="gatePlate" src="assets/gate-pass.png" alt=""><span id="startLabel">正在准备</span></button></div></div>
  </form>
 </dialog>
-<script src="static/d74d68dc7ab4/courtyard-preload.js" onerror="document.getElementById('loadLabel').textContent='启动文件加载失败';document.getElementById('loadRetry').hidden=false"></script>
-<script defer src="static/d74d68dc7ab4/courtyard-roles.js"></script><script defer src="static/d74d68dc7ab4/role-display.js"></script>
-<script defer src="vendor/three.js"></script><script defer src="assets/guard-foley.js"></script><script defer src="static/d74d68dc7ab4/courtyard-audio.js"></script><script defer src="vendor/gltf-loader.js"></script><script defer src="static/d74d68dc7ab4/role-effects.js"></script><script defer src="static/d74d68dc7ab4/clockmaker-motion.js"></script><script defer src="static/d74d68dc7ab4/gatekeeper-motion.js"></script><script defer src="assets/courtyard-stone.js"></script><script defer src="static/d74d68dc7ab4/courtyard-surfaces.js"></script><script defer src="static/d74d68dc7ab4/courtyard-architecture.js"></script><script defer src="static/d74d68dc7ab4/courtyard-buff-effects.js"></script><script defer src="static/d74d68dc7ab4/courtyard-guide.js"></script><script defer src="static/d74d68dc7ab4/courtyard-chests.js"></script><script defer src="static/d74d68dc7ab4/courtyard-fog.js"></script><script defer src="static/d74d68dc7ab4/courtyard-beacon.js"></script><script defer src="static/d74d68dc7ab4/game.js"></script>
+<script src="static/6b8041ae24c7/courtyard-preload.js" onerror="document.getElementById('loadLabel').textContent='启动文件加载失败';document.getElementById('loadRetry').hidden=false"></script>
+<script defer src="static/6b8041ae24c7/courtyard-roles.js"></script><script defer src="static/6b8041ae24c7/role-display.js"></script>
+<script defer src="vendor/three.js"></script><script defer src="assets/guard-foley.js"></script><script defer src="static/6b8041ae24c7/courtyard-audio.js"></script><script defer src="vendor/gltf-loader.js"></script><script defer src="static/6b8041ae24c7/role-effects.js"></script><script defer src="static/6b8041ae24c7/clockmaker-motion.js"></script><script defer src="static/6b8041ae24c7/gatekeeper-motion.js"></script><script defer src="assets/courtyard-stone.js"></script><script defer src="static/6b8041ae24c7/courtyard-surfaces.js"></script><script defer src="static/6b8041ae24c7/courtyard-architecture.js"></script><script defer src="static/6b8041ae24c7/courtyard-buff-effects.js"></script><script defer src="static/6b8041ae24c7/courtyard-guide.js"></script><script defer src="static/6b8041ae24c7/courtyard-chests.js"></script><script defer src="static/6b8041ae24c7/courtyard-fog.js"></script><script defer src="static/6b8041ae24c7/courtyard-beacon.js"></script><script defer src="static/6b8041ae24c7/game.js"></script>
 <script>if(typeof courtyardPreload!=='undefined')courtyardPreload.watchScripts(document.querySelectorAll('script[defer][src]'));</script>
 </body></html>
