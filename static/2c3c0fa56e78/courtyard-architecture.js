@@ -1,0 +1,212 @@
+// Profiles are authored in metres. Instances reuse the same castings throughout the courtyard.
+function prepareArchitecture(){
+ const profile=(points,sides)=>new T.LatheGeometry(points.map(([r,y])=>new T.Vector2(r,y)),sides);
+ function tubing(points,radius){
+  const curve=new T.CatmullRomCurve3(points.map(([x,y])=>new T.Vector3(x,y,0)));
+  return new T.TubeGeometry(curve,24,radius,6,false);
+ }
+ geo.scroll=tubing([[0,0],[.11,.015],[.23,.12],[.32,.29],[.29,.42],[.18,.47],[.10,.40],[.11,.32],[.17,.30],[.20,.34]],.021);
+ geo.bloom=profile([[.03,0],[.10,.06],[.06,.12],[.11,.21],[.06,.28],[0,.43]],8);
+ geo.capital=profile([[.26,0],[.27,.04],[.23,.06],[.22,.12],[.29,.18],[.29,.22],[.32,.24],[.32,.28]],8);
+ const plate=new T.Shape();plate.moveTo(0,.5);
+ plate.bezierCurveTo(.16,.36,.43,.39,.45,.17);plate.bezierCurveTo(.50,-.16,.19,-.39,0,-.5);
+ plate.bezierCurveTo(-.19,-.39,-.50,-.16,-.45,.17);plate.bezierCurveTo(-.43,.39,-.16,.36,0,.5);
+ geo.sconcePlate=new T.ShapeGeometry(plate,8);
+ const uv=geo.sconcePlate.attributes.uv;
+ for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)+.5,uv.getY(i)+.5);
+ const plateMaterial=material(0xd2c4a2);plateMaterial.map=courtyardSurfaces.lampPlate();
+ plateMaterial.roughness=.63;plateMaterial.metalness=.32;
+ geo.lampShade=profile([[0,0],[.21,0],[.245,.026],[.205,.059],[.118,.15],[.075,.16],[.075,.21],[.052,.23],[.045,.26],[0,.26]],8);
+ geo.lampCup=profile([[0,-.17],[.035,-.14],[.045,-.11],[.04,-.09],[.10,-.064],[.13,-.026],[.185,-.018],[.185,.012],[0,.012]],8);
+ geo.lampLens=profile([[.15,0],[.205,.34]],8);
+ geo.lampBead=profile([[.19,0],[.202,.014],[.19,.025]],8);
+ const ribLength=Math.hypot(.055,.34);
+ geo.lampRib=new T.CylinderGeometry(.011,.011,ribLength,6,1,true);
+ geo.lampRib.rotateZ(-Math.atan2(.055,.34));geo.lampRib.translate(.1775,.17,0);
+ geo.bell=profile([[.09,.70],[.18,.65],[.22,.55],[.26,.35],[.34,.16],[.43,.08],[.45,.03],[.42,0],[.37,.025],[.30,.12],[.18,.49],[.08,.63]],36);
+ geo.cupola=profile([[0,0],[1,0],[1,.075],[.85,.13],[.73,.26],[.58,.45],[.40,.72],[.23,.95],[.19,1.05],[.16,1.08],[.13,1.19],[0,1.23]],8);
+ geo.exitArch=archStone();
+ geo.seal=new T.CircleGeometry(.5,80);geo.seal.rotateX(-Math.PI/2);
+ geo.sign=new T.PlaneGeometry();
+ geo.standard=new T.PlaneGeometry(1,1,16,6);
+ const cloth=geo.standard.attributes.position;
+ for(let i=0;i<cloth.count;i++){
+  const x=cloth.getX(i),y=cloth.getY(i),hem=.5-y;
+  cloth.setZ(i,.024*Math.cos(x*22+.65*hem)+.032*hem*hem);
+  cloth.setY(i,y-hem**4*(.16*(1-2*Math.abs(x))+.018*Math.sin(x*87)));
+ }
+ geo.standard.computeVertexNormals();
+ for(const [color,moon] of [[0xe8d3bc,false],[0xd2e0d7,true]]){
+  const fabric=material(color);fabric.map=courtyardSurfaces.hangingStandard(moon);
+  fabric.roughness=1;fabric.emissiveMap=fabric.map;fabric.emissive.setHex(0x343634);
+ }
+ const glazing=material(0xeaccaa);glazing.map=courtyardSurfaces.fanlight();
+ glazing.emissiveMap=glazing.map;glazing.emissive.setHex(0xab9777);glazing.alphaTest=.45;glazing.roughness=.42;
+ geo.courtStone=new T.RingGeometry(1.68,2.62,8,1,.006,Math.PI/6-.012);
+ geo.courtStone.rotateX(-Math.PI/2);
+ geo.urn=profile([[.18,0],[.23,.035],[.23,.08],[.16,.12],[.13,.20],[.24,.24],[.34,.38],[.35,.49],[.37,.51],[.37,.55],[.31,.55],[.29,.47]],20);
+ geo.cypress=profile([[.17,0],[.36,.17],[.43,.50],[.42,.94],[.36,1.34],[.28,1.74],[.22,2.08],[.12,2.49],[0,2.75]],11);
+ for(const c of [0xb9b3a1,0xd4c8ac,0xb4b7a6,0xaaa797])material(c).map=material(limestone).map;
+ const seal=material(0xdfcb94);seal.map=courtyardSurfaces.gateSeal();seal.roughness=.68;seal.metalness=.22;
+ const inlay=material(0xe0d4b5);inlay.map=courtyardSurfaces.bellInlay();inlay.roughness=.67;inlay.metalness=.20;
+ const enamel=material(0xf0e6c9);enamel.map=courtyardSurfaces.gateSign();
+ enamel.emissiveMap=enamel.map;enamel.emissive.setHex(0x807362);
+ const opal=material(0xffdf9a);opal.emissive.setHex(0xffbd5e);opal.emissiveIntensity=.75;
+}
+// Only the few pools of lamplight around the runner carry visible dust.
+function createLampDust(scene,map,slots){
+ const perLamp=7,capacity=slots*perLamp;
+ const geometry=new THREE.BufferGeometry();
+ const positions=new THREE.Float32BufferAttribute(new Float32Array(capacity*3),3).setUsage(THREE.DynamicDrawUsage);
+ const colors=new THREE.Float32BufferAttribute(new Float32Array(capacity*3),3).setUsage(THREE.DynamicDrawUsage);
+ geometry.setAttribute('position',positions);geometry.setAttribute('color',colors);
+ const dust=new THREE.Points(geometry,new THREE.PointsMaterial({map,size:.038,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+ dust.name='Sconce dust';dust.frustumCulled=false;dust.visible=false;scene.add(dust);
+ return function update(sites,t,enabled){
+  let count=0;
+  if(enabled)for(let i=0;i<Math.min(sites.length,slots);i++){
+   const s=sites[i],near=1-THREE.MathUtils.smoothstep(s.distance,3,5.8);
+   if(near<=0)break;
+   const phase=s.x*.71+s.z*.43;
+   for(let j=0;j<perLamp;j++){
+    const a=t*.58+phase+j*2.4;
+    const rise=THREE.MathUtils.euclideanModulo(t*(.16+j*.009)+phase+j*.618,1);
+    const across=Math.sin(a)*.32,forward=.20+.19*Math.cos(a*.81);
+    positions.setXYZ(count,s.x+s.nx*forward+s.nz*across,s.height-.79+rise*.82,s.z+s.nz*forward-s.nx*across);
+    const glint=near*Math.sin(Math.PI*rise)*(.37+.30*Math.sin(a)**2);
+    colors.setXYZ(count++,glint,glint*.74,glint*.39);
+   }
+  }
+  geometry.setDrawRange(0,count);dust.visible=count>0;
+  if(count){positions.needsUpdate=true;colors.needsUpdate=true;}
+ };
+}
+function rotundaPaving(){
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  stamp('courtStone',i%3===0?0xd4c8ac:0xb4b7a6,0,.042,0,1,1,1,a);
+  for(const r of [1.85,2.44]){
+   stamp('box',brassTrim,Math.sin(a)*r,.047,Math.cos(a)*r,.036,.006,r<2?.18:.095,a);
+  }
+ }
+}
+function archStone(){
+ // One voussoir, including its underside and reveals. Small gaps read as mortar.
+ const segments=15,half=Math.PI/(2*segments)-.006,inner=1.62,outer=1.99;
+ const s=new T.Shape();
+ s.moveTo(inner*Math.cos(-half),inner*Math.sin(-half));
+ s.absarc(0,0,inner,-half,half,false);
+ s.lineTo(outer*Math.cos(half),outer*Math.sin(half));
+ s.absarc(0,0,outer,half,-half,true);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:true,bevelSegments:1,bevelThickness:.012,bevelSize:.012,curveSegments:4});
+ return g.translate(0,0,-.5);
+}
+function exitTower(x,z,turn,layout){
+ // The gate faces the player along local -Z. Keep tower batches local for frustum culling.
+ const group=new T.Group();group.position.set(x,0,z);group.rotation.y=turn;layout.world.add(group);
+ const landscape=batches;batches=new Map();
+ const ashlar=0xb9b3a1,lightStone=0xd4c8ac,iron=0x394b49,opal=0xffdf9a;
+ const box=(c,x,y,z,w,h,d)=>stamp('box',c,x,y,z,w,h,d);
+ // Paving continues through the portal to a landing beyond the finish line.
+ box(paving[2],0,.005,1.32,3.45,.054,3.26);
+ // The player finishes at the threshold. Beyond it, three shallow steps lead into a moonlit garden.
+ box(0x45574b,0,-.34,6.7,13,.58,10.4);
+ for(let i=0;i<3;i++)box(ashlar,0,.04+i*.10,3.18+i*.38,3.65+i*.22,.10+i*.20,.42);
+ box(paving[1],0,.16,7.46,4.23,.34,7.8);
+ box(ashlar,0,.13,10.0,10,.36,2.27);
+ for(const side of [-1,1]){
+  box(ashlar,side*2.28,.28,6.43,.46,.62,5.82);
+  box(lightStone,side*2.28,.60,6.43,.54,.10,5.9);
+  for(const [depth,offset,height] of [[4.8,2.72,1.1],[8.6,3.55,1.48],[10.15,4.65,1.28]]){
+   const pos=side*offset;
+   box(ashlar,pos,.26,depth,.87,.54,.87);
+   box(lightStone,pos,.56,depth,.97,.11,.97);
+   stamp('urn',copper,pos,.62,depth,1.18,1.18,1.18);
+   stamp('cypress',0x405e50,pos,1.21,depth,height,height,height,side*.39);
+   for(let i=0;i<5;i++){
+    const a=i*2.40,r=.19*height;
+    stamp('cypress',i%2?0x415f50:0x3a594b,pos+Math.cos(a)*r,1.22,depth+Math.sin(a)*r,.65*height,height*(.57+i*.048),.65*height,a);
+   }
+  }
+ }
+ // A stone seat and low parapet end the vista horizontally behind the open gate.
+ box(ashlar,0,.67,10.95,9.2,.72,.40);
+ box(lightStone,0,1.07,10.95,9.35,.12,.54);
+ for(const sx of [-.82,.82])box(ashlar,sx,.49,9.29,.26,.34,.47);
+ box(lightStone,0,.70,9.29,2.35,.14,.61);
+ for(const pos of [-2.70,-2.56,-.25,.06])box(brassTrim,0,.039,pos,3.18,.005,.028);
+ stamp('seal',0xe0d4b5,0,.042,-1.51,1.60,1,1.60,Math.PI);
+ box(iron,0,.041,-2.61,.52,.008,.078);
+ box(opal,0,.047,-2.61,.37,.004,.025);
+ for(const side of [-1,1]){
+  const px=side*1.90;
+  for(let i=0;i<6;i++)box(i%2?ashlar:0xb4b7a6,px,.192+i*.355,0,.54,.346,1.31);
+  box(lightStone,px,.15,0,.62,.30,1.47);
+  box(lightStone,px,2.15,0,.65,.17,1.49);
+  box(brassTrim,px,2.22,0,.66,.045,1.50);
+  // Engaged colonnettes carry the inner archivolt.
+  for(const front of [-1,1]){
+   stamp('pole',lightStone,px-side*.16,1.16,front*.70,.16,1.77,.16);
+   stamp('capital',ashlar,px-side*.16,1.99,front*.70,.50,.78,.50);
+  }
+  // Iron gate leaves are folded open against the outer returns.
+  for(let j=0;j<7;j++){
+   const depth=.71+j*.22,high=1.62+.20*Math.sin(j*Math.PI/6);
+   box(iron,side*1.78,high/2,depth,.045,high,.044);
+   stamp('bloom',brassTrim,side*1.78,high,depth,.36,.42,.36);
+  }
+  for(const high of [.34,1.33])box(copper,side*1.78,high,1.37,.068,.054,1.45);
+  // Light the actual gate lanterns using the same local pools as the passage lanterns.
+  const lamp=group.localToWorld(new T.Vector3(px,1.69,-.94));
+  layout.lampSites.push({x:lamp.x,z:lamp.z,height:lamp.y,nx:-Math.sin(turn),nz:-Math.cos(turn),distance:0});
+  box(iron,px,1.65,-.79,.35,.62,.14);
+  stamp('lampLens',lampGlass,px,1.53,-.94,.69,1.08,.69);
+  stamp('lampShade',copper,px,1.90,-.94,.82,.77,.82);
+  stamp('lampCup',brassTrim,px,1.53,-.94,.76,.82,.76);
+  for(let k=0;k<8;k++)stamp('lampRib',iron,px,1.53,-.94,.69,1.08,.69,k*Math.PI/4);
+  stamp('lampBead',brassTrim,px,1.83,-.94,.70,1,.70);
+ }
+ for(let i=0;i<15;i++){
+  const angle=(i+.5)*Math.PI/15,keystone=i===7;
+  const stone=keystone?lightStone:[ashlar,0xb4b7a6,0xaaa797][i%3];
+  stamp('exitArch',stone,0,2.21,0,1,keystone?1.035:1,keystone?1.56:1.40,0,angle);
+ }
+ // The spandrel sits behind the masonry ring, with a matching open arch cut through it.
+ stamp('spandrel',ashlar,0,2.21,0,1,1,1.12);
+ // Recess the leaded glass into the arch; the transom leaves over three metres of headroom.
+ stamp('sign',0xeaccaa,0,3.43,-.36,2.53,.69,1,Math.PI);
+ box(copper,0,3.09,-.36,2.65,.055,.09);
+ box(lightStone,0,4.33,0,4.37,.22,1.80);box(copper,0,4.48,0,4.38,.11,1.82);
+ box(iron,0,3.93,-.84,1.40,.34,.08);
+ stamp('sign',0xf0e6c9,0,3.93,-.89,1.32,.29,1,Math.PI);
+ // Clock chamber with glazing, quoins and a dial on each elevation.
+ box(masonry,0,5.48,0,2.68,1.96,1.96);
+ for(const sx of [-1,1])for(const sz of [-1,1])for(let j=0;j<4;j++)
+  box(j%2?ashlar:lightStone,sx*1.28,4.73+j*.48,sz*.93,.28,.45,.24);
+ for(let side=0;side<4;side++){
+  const a=side*Math.PI/2,dx=Math.sin(a),dz=Math.cos(a),depth=side%2?1.36:1.01;
+  const face=(kind,col,offset,w,h,d)=>stamp(kind,col,dx*(depth+offset),5.50,dz*(depth+offset),w,h,d,a);
+  face('dial',dialColor,.025,1.44,1.44,1);
+  face('rim',copper,.035,1.56,1.56,.83);
+  face('rim',brassTrim,.058,1.45,1.45,.51);
+ }
+ box(lightStone,0,6.52,0,2.98,.19,2.23);box(copper,0,6.66,0,3.18,.10,2.38);
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  stamp('pole',copper,sx*.95,7.21,sz*.70,.15,1.04,.15);
+  stamp('capital',brassTrim,sx*.95,7.59,sz*.70,.49,.68,.49);
+ }
+ box(iron,0,7.64,0,1.98,.12,.14);
+ stamp('bell',brassTrim,0,6.99,0,1,1,1);stamp('leaf',iron,0,7.00,0,.10,.14,.10);
+ stamp('cupola',copper,0,7.77,0,1.69,1.32,1.40,Math.PI/8);
+ stamp('pole',brassTrim,0,9.61,0,.06,.56,.06);
+ stamp('bloom',brassTrim,0,9.82,0,.65,.85,.65);
+ flushStamps(group);batches=landscape;
+}
+function gateSpandrel(){
+ const outline=new T.Shape();
+ outline.moveTo(-2.12,0);outline.lineTo(-1.91,0);
+ outline.absarc(0,0,1.91,Math.PI,0,true);
+ outline.lineTo(2.12,0);outline.lineTo(2.12,2.08);outline.lineTo(-2.12,2.08);outline.closePath();
+ const mesh=new T.ExtrudeGeometry(outline,{depth:1,bevelEnabled:false,curveSegments:24});
+ return mesh.translate(0,0,-.5);
+}
