@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="迷雾中的石砌钟楼出口，拱门两侧亮着暖灯">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA8FBMVEUTICGsmG7Ht5C5qYSIeVeTh2gKGR3Uw5oRHiCXg1iyoXoAAABxaE6kjFxDRDWdk3SIfWEtMytVUjyulF97c1rcy6ASICETICESHyEUICLl0qUUHiK+sIvAr4kRHh4UISERIiISHyGnjmBdYlRXV0F/eWEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeUPTmAAAAUHRSTlP+//////////3//wD/////////////qN+xf/9K//9Li0uK/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHV6Do8AAAHhSURBVHjafVNZlqMwDLQkC/ACJoTsSS+z3P+KUzKQdL83M/oIxFVIJZfkUkpvx5Nbo0Ns7+58A+hSet8OmqaCXdNsJxcjXDbYDdn3tO99HtxG+UzutsLdFIgoeF8fU7dSPtx5wXeBfgAFWDweMewWxtHVss1A5FWJhFkKqTGHyljkA+9Vy4OZSAuLqELN8NTa7Kj3xEWVZf6tTErRGLuN0QUcCesoLFZFvCCJp7BeSTPFoCiO8mIaJOKHjTHVFJ2zBFqkZW4t2Fg48X2oLUAhEtAg3F4PlQCKjGQpqs4mE/5FIm7v14rfCVIqIRuh84QWEO1BygE5pNytyqNk8p1J6AO+gL62vZaf3GqBmBiRZAw94M7tPcmYR1N4Lb9mw5lzzpC53wiMirWFQ9SKixaNG6FHExHC20rhGlE4riWeImXFaogZsoi0Nj0VuERfcBgbtzZxUXB6zJD5inFW8utF4ap7rzHeLTGvloiQubVOy4QU1UiNQCLyG8H7ODVPu40Bf6ToSBxn4OFl9zIwJisy5ZkeEcbo/GVg6sh5b5mtGRg3+tfInZ5D60etHAzka2g7zPU69hGUrNawfb6N/Rmb8d/Fubn0+W319t9X72LLe/n38r7X7U63s/vb+p+ObymlPz2SFk0Wz/PWAAAAAElFTkSuQmCC">
-<link rel="stylesheet" href="static/21ddb79863e4/courtyard.css">
+<link rel="stylesheet" href="static/8a8394b8c246/courtyard.css">
 </head>
 <body class="loading">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -59,8 +59,8 @@
  <div id="notice" role="status"></div>
  <div id="runnerHud">
   <button type="button" id="roleSkill" aria-keyshortcuts="F">
-   <svg class="skillDial" viewBox="0 0 42 42" aria-hidden="true"><circle class="dialTrack" cx="21" cy="21" r="19"/><circle class="dialCharge" cx="21" cy="21" r="19" pathLength="100"/><use id="hudSkillIcon" href="#icon-maker" x="6" y="6" width="30" height="30"/></svg>
-   <span id="skillText"><strong id="skillName">回程怀表</strong><small id="skillDetail"></small></span><kbd>F</kbd>
+   <svg class="skillDial" viewBox="0 0 42 42" aria-hidden="true"><circle class="dialTrack" cx="21" cy="21" r="19"/><circle class="dialCharge" cx="21" cy="21" r="19" pathLength="100"/><use id="hudSkillIcon" href="#icon-keeper" x="6" y="6" width="30" height="30"/></svg>
+   <span id="skillText"><strong id="skillName">驱雾灯</strong><small id="skillDetail"></small></span><kbd>F</kbd>
   </button>
   <div id="stamina"><div><span id="staminaLabel">体力</span><span id="staminaValue">100%</span></div><div class="staminaTrack"><progress id="staminaBar" aria-label="冲刺体力" max="1" value="1"></progress></div></div>
   <div id="touch">
@@ -130,16 +130,17 @@
   <div class="pickerHeading"><h2 id="roleTitle">选择逃生者</h2><small id="touchHelp">左摇杆移动 · 右侧滑动转向 · 按住冲刺</small></div>
   <div id="roleCards" role="radiogroup" aria-label="逃生者"></div>
   <div class="modelPlate"><canvas id="roleModel" tabindex="0" aria-label="人物全身模型，拖动或使用左右方向键旋转"></canvas>
-   <small id="modelHint">拖动旋转 · 方向键微调</small></div>
+   <button type="button" class="castArrow previous" id="previousRole" aria-label="上一位逃生者"></button>
+   <button type="button" class="castArrow next" id="nextRole" aria-label="下一位逃生者"></button></div>
   <div class="rolePane"><div class="roleSheet">
-   <h3 id="pickedName"></h3><ul id="traits" aria-label="角色能力对比"></ul>
-   <div class="skillPanel"><div class="skillHeading"><svg class="skillGlyph" aria-hidden="true"><use id="pickedIcon"/></svg><strong id="pickedSkill"></strong></div>
+   <h3 id="pickedName" aria-live="polite" aria-atomic="true"></h3><ul id="traits" aria-label="角色能力对比"></ul>
+   <div class="skillPanel"><div class="skillHeading"><svg class="skillGlyph" aria-hidden="true"><use id="pickedIcon"/></svg><strong id="pickedSkill"></strong><kbd class="castKey" aria-label="技能快捷键 F">F</kbd></div>
     <p id="pickedDescription"></p><small id="skillCooldown"></small></div>
   </div><div class="roleActions"><button id="resume" type="button">继续当前局</button><button class="primary" id="startGame" value="start" disabled>正在准备</button></div></div>
  </form>
 </dialog>
-<script src="static/21ddb79863e4/courtyard-preload.js" onerror="document.getElementById('loadLabel').textContent='启动文件加载失败';document.getElementById('loadRetry').hidden=false"></script>
-<script defer src="static/21ddb79863e4/courtyard-roles.js"></script><script defer src="static/21ddb79863e4/role-display.js"></script>
-<script defer src="vendor/three.js"></script><script defer src="assets/guard-foley.js"></script><script defer src="static/21ddb79863e4/courtyard-audio.js"></script><script defer src="vendor/gltf-loader.js"></script><script defer src="static/21ddb79863e4/role-effects.js"></script><script defer src="static/21ddb79863e4/clockmaker-motion.js"></script><script defer src="static/21ddb79863e4/gatekeeper-motion.js"></script><script defer src="assets/courtyard-stone.js"></script><script defer src="static/21ddb79863e4/courtyard-surfaces.js"></script><script defer src="static/21ddb79863e4/courtyard-architecture.js"></script><script defer src="static/21ddb79863e4/courtyard-buff-effects.js"></script><script defer src="static/21ddb79863e4/courtyard-guide.js"></script><script defer src="static/21ddb79863e4/courtyard-chests.js"></script><script defer src="static/21ddb79863e4/courtyard-fog.js"></script><script defer src="static/21ddb79863e4/courtyard-beacon.js"></script><script defer src="static/21ddb79863e4/game.js"></script>
+<script src="static/8a8394b8c246/courtyard-preload.js" onerror="document.getElementById('loadLabel').textContent='启动文件加载失败';document.getElementById('loadRetry').hidden=false"></script>
+<script defer src="static/8a8394b8c246/courtyard-roles.js"></script><script defer src="static/8a8394b8c246/role-display.js"></script>
+<script defer src="vendor/three.js"></script><script defer src="assets/guard-foley.js"></script><script defer src="static/8a8394b8c246/courtyard-audio.js"></script><script defer src="vendor/gltf-loader.js"></script><script defer src="static/8a8394b8c246/role-effects.js"></script><script defer src="static/8a8394b8c246/clockmaker-motion.js"></script><script defer src="static/8a8394b8c246/gatekeeper-motion.js"></script><script defer src="assets/courtyard-stone.js"></script><script defer src="static/8a8394b8c246/courtyard-surfaces.js"></script><script defer src="static/8a8394b8c246/courtyard-architecture.js"></script><script defer src="static/8a8394b8c246/courtyard-buff-effects.js"></script><script defer src="static/8a8394b8c246/courtyard-guide.js"></script><script defer src="static/8a8394b8c246/courtyard-chests.js"></script><script defer src="static/8a8394b8c246/courtyard-fog.js"></script><script defer src="static/8a8394b8c246/courtyard-beacon.js"></script><script defer src="static/8a8394b8c246/game.js"></script>
 <script>if(typeof courtyardPreload!=='undefined')courtyardPreload.watchScripts(document.querySelectorAll('script[defer][src]'));</script>
 </body></html>
