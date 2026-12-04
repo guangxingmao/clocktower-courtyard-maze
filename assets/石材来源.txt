@@ -1,0 +1,4 @@
+Mossy Stone Wall — https://polyhaven.com/a/mossy_stone_wall
+Cobblestone Floor 04 — https://polyhaven.com/a/cobblestone_floor_04
+许可：Poly Haven CC0，https://polyhaven.com/license
+使用两组 1K diffuse 与 OpenGL normal 贴图，压缩后嵌入 courtyard-stone.js 以支持离线运行。
