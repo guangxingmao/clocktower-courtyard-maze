@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>钟楼庭院 · 三维迷宫</title>
-<link rel="stylesheet" href="courtyard.css">
+<meta name="description" content="选择一名逃生者，在四分钟内穿过迷雾，找到钟楼出口。三十秒后，庭院中央的守卫就会苏醒。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="钟楼庭院">
+<meta property="og:description" content="选择一名逃生者，在四分钟内穿过迷雾，找到钟楼出口。三十秒后，庭院中央的守卫就会苏醒。">
+<meta property="og:image" content="https://guangxingmao.github.io/clocktower-courtyard-maze/assets/courtyard-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="巡夜人提着灯笼跑向迷宫尽头的钟楼拱门">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/courtyard-icon.png">
+<link rel="stylesheet" href="static/5604717229be/courtyard.css">
 </head>
 <body class="loading">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -54,7 +63,7 @@
   <span class="slot"><kbd>1</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
   <span class="slot"><kbd>2</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
   <span class="slot"><kbd>3</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
- </div></div>
+ </div><div id="touchBelt" role="group" aria-label="道具数字键"><button type="button" disabled>1</button><button type="button" disabled>2</button><button type="button" disabled>3</button></div></div>
  <div id="target" hidden><kbd>E</kbd> 开箱</div>
  <div id="result" role="region" aria-labelledby="resultTitle" hidden>
   <div class="resultCard">
@@ -101,13 +110,14 @@
  <form method="dialog"><h2 id="roleTitle">选择逃生者</h2>
   <div id="roleCards" role="radiogroup" aria-label="逃生者"></div>
   <div class="roleSpread">
-   <div class="modelPlate"><canvas id="roleModel" tabindex="0" aria-label="人物全身模型，拖动或使用左右方向键旋转"></canvas><small>拖动旋转 · 方向键微调</small></div>
+   <div class="modelPlate"><canvas id="roleModel" tabindex="0" aria-label="人物全身模型，拖动或使用左右方向键旋转"></canvas><img id="rolePortrait" alt="" hidden><small id="modelHint">拖动旋转 · 方向键微调</small></div>
    <div class="roleSheet"><h3 id="pickedName"></h3><dl id="traits"></dl>
     <div class="skillPanel"><div class="skillHeading"><svg class="skillGlyph" aria-hidden="true"><use id="pickedIcon"/></svg><strong id="pickedSkill"></strong></div>
     <p id="pickedDescription"></p><small id="skillCooldown"></small></div>
    </div></div>
-  <div class="roleActions"><button id="resume" value="cancel">继续当前局</button><button class="primary" value="start">进入庭院</button></div>
+  <div class="roleActions"><small id="prepareStatus" role="status"></small><button id="resume" value="cancel">继续当前局</button><button class="primary" id="startGame" value="start">进入庭院</button></div>
  </form>
 </dialog>
-<script src="vendor/three.js"></script><script src="assets/guard-foley.js"></script><script src="courtyard-audio.js"></script><script src="vendor/gltf-loader.js"></script><script src="role-effects.js"></script><script src="courtyard-roles.js"></script><script src="clockmaker-motion.js"></script><script src="gatekeeper-motion.js"></script><script src="assets/courtyard-stone.js"></script><script src="courtyard-surfaces.js"></script><script src="courtyard-architecture.js"></script><script src="courtyard-buff-effects.js"></script><script src="courtyard-guide.js"></script><script src="courtyard-chests.js"></script><script src="courtyard-fog.js"></script><script src="courtyard-beacon.js"></script><script src="role-display.js"></script><script src="game.js"></script>
+<script src="static/5604717229be/courtyard-roles.js"></script><script src="static/5604717229be/role-display.js"></script>
+<script src="vendor/three.js"></script><script src="assets/guard-foley.js"></script><script src="static/5604717229be/courtyard-audio.js"></script><script src="vendor/gltf-loader.js"></script><script src="static/5604717229be/role-effects.js"></script><script src="static/5604717229be/clockmaker-motion.js"></script><script src="static/5604717229be/gatekeeper-motion.js"></script><script src="assets/courtyard-stone.js"></script><script src="static/5604717229be/courtyard-surfaces.js"></script><script src="static/5604717229be/courtyard-architecture.js"></script><script src="static/5604717229be/courtyard-buff-effects.js"></script><script src="static/5604717229be/courtyard-guide.js"></script><script src="static/5604717229be/courtyard-chests.js"></script><script src="static/5604717229be/courtyard-fog.js"></script><script src="static/5604717229be/courtyard-beacon.js"></script><script src="static/5604717229be/game.js"></script>
 </body></html>
