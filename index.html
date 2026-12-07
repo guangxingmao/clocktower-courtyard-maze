@@ -661,43 +661,46 @@ body.ended #showKeys{display:none}
  </dl>
  <button id="closeKeys" type="submit" autofocus>继续游戏 <kbd>Esc</kbd></button></form>
 </dialog>
-<link rel="preload" as="script" id="courtyardBoot" href="static/c37f192897c7/courtyard-preload.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-roles.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/role-display.js">
+<link rel="preload" as="script" id="courtyardBoot" href="static/28eff138fcd7/courtyard-preload.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-roles.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/role-display.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/three.min.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/foley-atlas.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/vigil-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-audio.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-audio.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/meshopt-decoder.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/gltf-loader.min.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/role-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/clockmaker-motion.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/gatekeeper-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/role-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/clockmaker-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/gatekeeper-motion.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-stone-web.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-ivy-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-surfaces.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-architecture.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-buff-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-guide.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-surfaces.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-architecture.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-buff-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-guide.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/field-relics.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-chests.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-fog.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/courtyard-beacon.js">
-<link rel="preload" as="script" data-courtyard-script href="static/c37f192897c7/game.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-chests.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-fog.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-beacon.js">
+<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/game.js">
 <script>
 (()=>{
  const status=document.getElementById('loadLabel'),retry=document.getElementById('loadRetry');
  const source=document.getElementById('courtyardBoot').href;
  let attempt=0;
  function start(){
-  retry.hidden=true;
+  window.removeEventListener('online',start);retry.onclick=null;retry.hidden=true;
   const url=new URL(source),tag=document.createElement('script');
   if(attempt&&url.protocol!=='file:')url.searchParams.set('retry',Date.now());
   tag.onload=()=>courtyardPreload.loadScripts(document.querySelectorAll('link[data-courtyard-script]'));
   tag.onerror=()=>{
    tag.remove();
-   if(attempt===1){start();return;}
-   status.textContent='启动文件读取失败';retry.textContent='继续加载';retry.hidden=false;retry.onclick=start;
+   const offline=url.protocol!=='file:'&&!navigator.onLine;
+   if(attempt===1&&!offline){start();return;}
+   status.textContent=offline?'网络已断开，恢复后继续':'启动文件读取失败';
+   retry.textContent='继续加载';retry.hidden=false;retry.onclick=start;
+   if(url.protocol!=='file:')window.addEventListener('online',start,{once:true});
   };
   attempt++;tag.src=url.href;document.head.append(tag);
  }
