@@ -459,7 +459,6 @@ main>header #sound{background:none;border:0;color:#ecd9b0;filter:drop-shadow(0 1
 }
 @media(pointer:coarse){
  .wakeDial{width:31px;height:31px}#awakening{column-gap:4px;padding:0 6px}#wakeTitle{font-size:12px}#wakeSeconds{font-size:22px}
- #roleSkill .heldToken{width:31px;height:31px}#roleSkill:disabled .heldToken{width:26px;height:26px}
  #touchSprint,#openBox{color:#efdab2;border-color:#927b56a1;box-shadow:0 2px 5px #0e110f77;background:radial-gradient(ellipse at 38% 27%,#5b4b37bb,#272821c9 74%)}
  #moveStick{background:radial-gradient(circle,#594e4321 25%,#272e29a1);border-color:#ac99715e;box-shadow:inset 0 1px 5px #1c2420}
  #moveStick::before{display:none}.stickKnob{background:radial-gradient(ellipse at 37% 28%,#746047c7,#453b2fd9 61%,#2c2821ea);box-shadow:0 2px 5px #11100eaa}
@@ -514,7 +513,8 @@ body.ended #showKeys{display:none}
  #roleSkill,#touchSprint,#openBox,#touchBelt button{-webkit-tap-highlight-color:transparent}
  #belt .token{width:70%;height:auto;aspect-ratio:1}#belt .slot{padding-bottom:3px}
  .fieldBrief .timepiece{gap:5px;margin-top:1px}.fieldBrief #info{font-size:16px}.fieldBrief .timepiece small{font-size:10px}
- #roleSkill .heldToken{width:36px;height:36px}#roleSkill:disabled .heldToken{width:29px;height:29px}
+ #roleSkill .heldToken{width:clamp(30px,calc(var(--skill-size) - 28px),38px);height:auto;aspect-ratio:1}
+ #roleSkill #skillText{min-height:24px}
  #skillDetail{font-size:10px;color:#ede0c5;text-shadow:0 1px 3px #090b09}
  #touchSprint.held{color:#fff1c5;box-shadow:inset 0 0 9px #e5bf8466}
 }
@@ -694,29 +694,29 @@ body.ended #showKeys{display:none}
  </dl>
  <button id="closeKeys" type="submit" autofocus>继续游戏 <kbd>Esc</kbd></button></form>
 </dialog>
-<link rel="preload" as="script" id="courtyardBoot" href="static/69d9df23a4d1/courtyard-preload.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-roles.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/role-display.js">
+<link rel="preload" as="script" id="courtyardBoot" href="static/07bda8a79652/courtyard-preload.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-roles.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/role-display.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/three.min.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/foley-atlas.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/vigil-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-audio.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-audio.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/meshopt-decoder.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/gltf-loader.min.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/role-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/clockmaker-motion.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/gatekeeper-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/role-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/clockmaker-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/gatekeeper-motion.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-stone-web.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-ivy-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-surfaces.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-architecture.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-buff-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-guide.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-surfaces.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-architecture.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-buff-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-guide.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/field-relics.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-chests.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-fog.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-beacon.js">
-<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/game.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-chests.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-fog.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/courtyard-beacon.js">
+<link rel="preload" as="script" data-courtyard-script href="static/07bda8a79652/game.js">
 <script>
 (()=>{
  const status=document.getElementById('loadLabel'),retry=document.getElementById('loadRetry');
