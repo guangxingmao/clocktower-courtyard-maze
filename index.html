@@ -13,7 +13,8 @@
 <meta property="og:image:alt" content="迷雾中的石砌钟楼出口，拱门两侧亮着暖灯">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA8FBMVEUTICGsmG7Ht5C5qYSIeVeTh2gKGR3Uw5oRHiCXg1iyoXoAAABxaE6kjFxDRDWdk3SIfWEtMytVUjyulF97c1rcy6ASICETICESHyEUICLl0qUUHiK+sIvAr4kRHh4UISERIiISHyGnjmBdYlRXV0F/eWEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeUPTmAAAAUHRSTlP+//////////3//wD/////////////qN+xf/9K//9Li0uK/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHV6Do8AAAHhSURBVHjafVNZlqMwDLQkC/ACJoTsSS+z3P+KUzKQdL83M/oIxFVIJZfkUkpvx5Nbo0Ns7+58A+hSet8OmqaCXdNsJxcjXDbYDdn3tO99HtxG+UzutsLdFIgoeF8fU7dSPtx5wXeBfgAFWDweMewWxtHVss1A5FWJhFkKqTGHyljkA+9Vy4OZSAuLqELN8NTa7Kj3xEWVZf6tTErRGLuN0QUcCesoLFZFvCCJp7BeSTPFoCiO8mIaJOKHjTHVFJ2zBFqkZW4t2Fg48X2oLUAhEtAg3F4PlQCKjGQpqs4mE/5FIm7v14rfCVIqIRuh84QWEO1BygE5pNytyqNk8p1J6AO+gL62vZaf3GqBmBiRZAw94M7tPcmYR1N4Lb9mw5lzzpC53wiMirWFQ9SKixaNG6FHExHC20rhGlE4riWeImXFaogZsoi0Nj0VuERfcBgbtzZxUXB6zJD5inFW8utF4ap7rzHeLTGvloiQubVOy4QU1UiNQCLyG8H7ODVPu40Bf6ToSBxn4OFl9zIwJisy5ZkeEcbo/GVg6sh5b5mtGRg3+tfInZ5D60etHAzka2g7zPU69hGUrNawfb6N/Rmb8d/Fubn0+W319t9X72LLe/n38r7X7U63s/vb+p+ObymlPz2SFk0Wz/PWAAAAAElFTkSuQmCC">
-<link rel="stylesheet" href="static/50b8aa05e96e/courtyard.css">
+<link rel="stylesheet" href="static/12ebb7e3b712/courtyard.css">
+<meta name="courtyard-model-mirror" content="https://raw.githubusercontent.com/guangxingmao/clocktower-courtyard-maze/7b57084ffb8e3ce9051d948ce98fba228118c3cb/">
 </head>
 <body class="loading">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -76,8 +77,8 @@
  <div id="target" hidden><svg aria-hidden="true"><use href="#icon-coffer"/></svg><span>开箱</span><kbd>E</kbd></div>
  <div id="result" role="region" aria-labelledby="resultTitle" hidden>
   <div class="resultCard">
-   <div class="resultObject" aria-hidden="true"><img src="assets/outcome-relics.webp" alt="" width="900" height="300"></div>
-   <h2 id="resultTitle"></h2>
+   <div class="resultHeading"><div class="resultObject" aria-hidden="true"><img src="assets/outcome-relics.webp" alt="" width="900" height="300"></div>
+   <h2 id="resultTitle"></h2></div>
    <dl class="resultStats">
     <div><dt>逃生者</dt><dd id="resultRole"></dd></div>
     <div><dt>本局用时</dt><dd id="resultTime"></dd></div>
@@ -122,8 +123,47 @@
  </dl>
  <button id="closeKeys" type="submit" autofocus>继续游戏 <kbd>Esc</kbd></button></form>
 </dialog>
-<script src="static/50b8aa05e96e/courtyard-preload.js" onerror="document.getElementById('loadLabel').textContent='启动文件加载失败';document.getElementById('loadRetry').hidden=false"></script>
-<script defer src="static/50b8aa05e96e/courtyard-roles.js"></script><script defer src="static/50b8aa05e96e/role-display.js"></script>
-<script defer src="vendor/three.js"></script><script defer src="assets/guard-foley.js"></script><script defer src="assets/clocktower-vigil.js"></script><script defer src="static/50b8aa05e96e/courtyard-audio.js"></script><script defer src="vendor/meshopt-decoder.js"></script><script defer src="vendor/gltf-loader.js"></script><script defer src="static/50b8aa05e96e/role-effects.js"></script><script defer src="static/50b8aa05e96e/clockmaker-motion.js"></script><script defer src="static/50b8aa05e96e/gatekeeper-motion.js"></script><script defer src="assets/courtyard-stone.js"></script><script defer src="assets/courtyard-ivy.js"></script><script defer src="static/50b8aa05e96e/courtyard-surfaces.js"></script><script defer src="static/50b8aa05e96e/courtyard-architecture.js"></script><script defer src="static/50b8aa05e96e/courtyard-buff-effects.js"></script><script defer src="static/50b8aa05e96e/courtyard-guide.js"></script><script defer src="assets/field-relics.js"></script><script defer src="static/50b8aa05e96e/courtyard-chests.js"></script><script defer src="static/50b8aa05e96e/courtyard-fog.js"></script><script defer src="static/50b8aa05e96e/courtyard-beacon.js"></script><script defer src="static/50b8aa05e96e/game.js"></script>
-<script>if(typeof courtyardPreload!=='undefined')courtyardPreload.watchScripts(document.querySelectorAll('script[defer][src]'));</script>
+<link rel="preload" as="script" id="courtyardBoot" href="static/12ebb7e3b712/courtyard-preload.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-roles.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/role-display.js">
+<link rel="preload" as="script" data-courtyard-script href="vendor/three.js">
+<link rel="preload" as="script" data-courtyard-script href="assets/guard-foley.js">
+<link rel="preload" as="script" data-courtyard-script href="assets/clocktower-vigil.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-audio.js">
+<link rel="preload" as="script" data-courtyard-script href="vendor/meshopt-decoder.js">
+<link rel="preload" as="script" data-courtyard-script href="vendor/gltf-loader.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/role-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/clockmaker-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/gatekeeper-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="assets/courtyard-stone.js">
+<link rel="preload" as="script" data-courtyard-script href="assets/courtyard-ivy.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-surfaces.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-architecture.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-buff-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-guide.js">
+<link rel="preload" as="script" data-courtyard-script href="assets/field-relics.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-chests.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-fog.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/courtyard-beacon.js">
+<link rel="preload" as="script" data-courtyard-script href="static/12ebb7e3b712/game.js">
+<script>
+(()=>{
+ const status=document.getElementById('loadLabel'),retry=document.getElementById('loadRetry');
+ const source=document.getElementById('courtyardBoot').href;
+ let attempt=0;
+ function start(){
+  retry.hidden=true;
+  const url=new URL(source),tag=document.createElement('script');
+  if(attempt&&url.protocol!=='file:')url.searchParams.set('retry',Date.now());
+  tag.onload=()=>courtyardPreload.loadScripts(document.querySelectorAll('link[data-courtyard-script]'));
+  tag.onerror=()=>{
+   tag.remove();
+   if(attempt===1){start();return;}
+   status.textContent='启动文件读取失败';retry.textContent='继续加载';retry.hidden=false;retry.onclick=start;
+  };
+  attempt++;tag.src=url.href;document.head.append(tag);
+ }
+ start();
+})();
+</script>
 </body></html>
