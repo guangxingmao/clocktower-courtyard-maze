@@ -129,7 +129,7 @@ body.ended :is(#objective,.instruments,#runnerHud,#belt,#tips,#notice){visibilit
  [data-outcome=timeout] .resultObject{animation:clock-settle .8s ease-out both}
  #result[data-outcome=escaped]{animation:threshold-reveal .55s ease-out both}
  [data-outcome=escaped] .resultObject{animation:gate-dawn .7s ease-out both}
- @keyframes threshold-reveal{from{opacity:.15}to{opacity:1}}
+ @keyframes threshold-reveal{from{opacity:0}to{opacity:1}}
  @keyframes result-arrive{from{opacity:0;transform:translateY(7px)}}
  @keyframes lock-fall{0%{transform:translateY(-12px) rotate(-4deg)}70%{transform:translateY(2px) rotate(1deg)}}
  @keyframes clock-settle{0%{transform:rotate(-5deg)}65%{transform:rotate(1deg)}}
@@ -412,16 +412,36 @@ body:has(#rolePicker[open]) main :is(header,footer,#runnerHud,#belt,#awakening,#
 .heldToken{width:37px;height:39px;position:relative;overflow:hidden;display:block;flex:none;filter:drop-shadow(0 2px 2px #080807)}
 .heldToken img{position:absolute;top:0;left:0;width:300%;height:100%;max-width:none;pointer-events:none}
 #roleSkill[data-role=maker] .heldToken img{left:-100%}#roleSkill[data-role=apprentice] .heldToken img{left:-200%}
-.watchReturn{display:none;position:absolute;right:0;bottom:0;width:48%;height:48%;
- border-radius:50%;background:#233630;box-shadow:inset 0 0 0 1px #b59864;
- fill:none;stroke:#f5db9e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#roleSkill[data-state=recall] .watchReturn{display:block}
+.echoTwin{display:none}
+.watchFace,.emptyThread{display:none;position:absolute;inset:0;width:100%;height:100%}
+#roleSkill[data-role=maker] .heldToken img{display:none}
+#roleSkill[data-role=maker] .watchFace{display:block}
+.watchLid{transform-box:view-box;transform-origin:11px 29px}
+.watchHand{transform-origin:25px 29px;transform:rotate(-38deg)}
+#roleSkill[data-state=recall] .watchLid{transform:scaleX(-.32)}
+#roleSkill[data-state=recall] .watchChain{stroke:#f5df9b;filter:drop-shadow(0 0 1px #c99e57)}
+#roleSkill[data-state=cooldown] .watchLid{display:none}
+#roleSkill[data-state=cooldown] .watchHand{transform:rotate(calc((100 - var(--charge,100))*3.6deg))}
+#roleSkill[data-role=keeper][data-state=active] .heldToken::after{
+ content:"";position:absolute;left:42%;top:50%;width:18%;height:24%;border-radius:65% 40% 55% 50%;
+ background:#fff0ac;box-shadow:0 0 4px 2px #efb34a,0 0 9px #df862e;transform:rotate(8deg)
+}
+#roleSkill[data-role=apprentice][data-state=cooldown] .heldToken img{display:none}
+#roleSkill[data-role=apprentice][data-state=cooldown] .emptyThread{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .watchLid{transition:transform .16s ease-out}
+ #roleSkill[data-role=keeper][data-state=active] .heldToken::after{animation:held-wick .95s ease-in-out infinite alternate}
+ @keyframes held-wick{to{opacity:.74;transform:scale(.83,1.07) rotate(-6deg)}}
+}
 .decoyStitches{display:none;position:absolute;bottom:0;left:3%;width:94%;height:auto;
  fill:none;stroke:#edd39f;stroke-width:2.3;stroke-linecap:round;
  filter:drop-shadow(0 1px 1px #1a120d);clip-path:inset(0 calc(var(--charge,0)*1%) 0 0)}
 #roleSkill[data-luring] .decoyStitches{display:block}
-#roleSkill[data-luring] .heldToken img{height:86%;width:258%;left:-165%}
+#roleSkill[data-luring] .heldToken>img{height:83%;width:249%;left:-171%}
+#roleSkill[data-luring] .echoTwin{display:block;position:absolute;top:9%;right:0;width:52%;height:75%;overflow:hidden;opacity:.78;filter:sepia(.6) drop-shadow(0 0 1px #c3eadb)}
+#roleSkill[data-luring] .echoTwin img{width:300%;height:100%;left:-200%}
 #roleSkill:is([data-state=cooldown],[data-state=locked]) .heldToken{filter:grayscale(.75);opacity:calc(1 - var(--charge,0)*.004)}
+#roleSkill[data-role=maker][data-state=cooldown] .heldToken{filter:none;opacity:.94}
 #roleSkill:is([data-state=recall],[data-state=active]) .heldToken{filter:drop-shadow(0 0 4px var(--skill))}#roleSkill kbd,#tips kbd,#target kbd{background:none;border:0;color:#d9bd84}
 #stamina{border:0;border-radius:0;background:radial-gradient(ellipse at 40% 40%,#161913bd,transparent 90%);--fill:#dfc98d}
 #stamina .staminaTrack::after{display:none}#staminaBar{border-radius:60% 12% 55% 8% / 2px;overflow:hidden;background:#332d24}
@@ -551,6 +571,10 @@ body.ended #showKeys{display:none}
   box-shadow:inset 0 0 0 2px #302a20,0 2px 7px #0a0c09aa}
 }
 
+#belt .slots{position:relative}
+#belt .token.inFlight{visibility:hidden}
+.beltFlight{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 2px #19120c)}
+
 </style>
 <meta name="courtyard-model-mirror" content="https://raw.githubusercontent.com/guangxingmao/clocktower-courtyard-maze/ec3c35971576d328d80d4e1e0e39d7100ec928ea/">
 </head>
@@ -597,7 +621,16 @@ body.ended #showKeys{display:none}
  <div id="notice" role="status"></div>
  <div id="runnerHud">
   <button type="button" id="roleSkill" aria-keyshortcuts="F">
-   <span class="heldToken" aria-hidden="true"><img src="assets/keepsake-prints.webp" alt=""><svg class="watchReturn" viewBox="0 0 20 20" focusable="false"><path d="M7 5 3.5 8.5 7 12m-3-3.5h8a4 4 0 0 1 0 8H9"/></svg><svg class="decoyStitches" viewBox="0 0 36 8" focusable="false"><path d="m2 6 2-4m4 4 2-4m4 4 2-4m4 4 2-4m4 4 2-4m4 4 2-4"/></svg></span>
+   <span class="heldToken" aria-hidden="true"><img src="assets/keepsake-prints.webp" alt=""><svg class="watchFace" viewBox="0 0 48 48" focusable="false">
+    <defs><linearGradient id="watchBrass" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f4d594"/><stop offset=".28" stop-color="#a97e3f"/><stop offset=".56" stop-color="#e4be77"/><stop offset="1" stop-color="#69502d"/></linearGradient></defs>
+    <path class="watchChain" d="M30 7c5-8 11-2 7 3s0 9 5 6 5 0 3 3" fill="none" stroke="#d3b16c" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="26" cy="8" r="4" fill="none" stroke="url(#watchBrass)" stroke-width="2.5"/><path d="M24 10h4v4h-4z" fill="#ae884d"/>
+    <circle cx="25" cy="29" r="15.4" fill="url(#watchBrass)" stroke="#4b3621" stroke-width="1.4"/>
+    <circle cx="25" cy="29" r="12.4" fill="#e8d6a4" stroke="#8b6c44"/>
+    <path d="M25 18v3m0 16v3m-11-11h3m16 0h3m-19-8 1.7 1.7m12.6 12.6L33 37m0-16-1.7 1.7m-12.6 12.6L17 37" fill="none" stroke="#725d40" stroke-width="1.6"/>
+    <path class="watchHand" d="M25 30V20" stroke="#332c24" stroke-width="2.2" stroke-linecap="round"/><circle cx="25" cy="29" r="1.7" fill="#5e4531"/>
+    <g class="watchLid"><circle cx="25" cy="29" r="14.3" fill="url(#watchBrass)" stroke="#604520"/><circle cx="25" cy="29" r="11.6" fill="none" stroke="#78562b"/><path d="m25 21 5 8-5 8-5-8z M18 29h14" fill="none" stroke="#846332" stroke-width="1.5"/></g>
+   </svg><span class="echoTwin"><img src="assets/keepsake-prints.webp" alt=""></span><svg class="emptyThread" viewBox="0 0 36 38" focusable="false"><path d="M12 9q-5-5-7 1t5 5q-3 6 2 9l-4 7m5-6 3 9m3-9 3 9m1-11 6 4m-4-11q8 2 6-5t-7-2q-5-6-12 0z" fill="none" stroke="#c5af85" stroke-width="1.8" stroke-dasharray="3 2.5" stroke-linecap="round"/></svg><svg class="decoyStitches" viewBox="0 0 36 8" focusable="false"><path d="m2 6 2-4m4 4 2-4m4 4 2-4m4 4 2-4m4 4 2-4m4 4 2-4"/></svg></span>
    <span id="skillText"><strong id="skillName">驱雾灯</strong><small id="skillDetail"></small></span><kbd>F</kbd>
   </button>
   <div id="stamina"><div><span id="staminaLabel">体力</span><span id="staminaValue">100%</span></div><div class="staminaTrack"><progress id="staminaBar" aria-label="冲刺体力" max="1" value="1"></progress></div></div>
@@ -661,29 +694,29 @@ body.ended #showKeys{display:none}
  </dl>
  <button id="closeKeys" type="submit" autofocus>继续游戏 <kbd>Esc</kbd></button></form>
 </dialog>
-<link rel="preload" as="script" id="courtyardBoot" href="static/28eff138fcd7/courtyard-preload.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-roles.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/role-display.js">
+<link rel="preload" as="script" id="courtyardBoot" href="static/69d9df23a4d1/courtyard-preload.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-roles.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/role-display.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/three.min.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/foley-atlas.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/vigil-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-audio.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-audio.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/meshopt-decoder.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/gltf-loader.min.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/role-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/clockmaker-motion.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/gatekeeper-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/role-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/clockmaker-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/gatekeeper-motion.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-stone-web.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-ivy-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-surfaces.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-architecture.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-buff-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-guide.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-surfaces.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-architecture.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-buff-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-guide.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/field-relics.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-chests.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-fog.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/courtyard-beacon.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28eff138fcd7/game.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-chests.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-fog.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/courtyard-beacon.js">
+<link rel="preload" as="script" data-courtyard-script href="static/69d9df23a4d1/game.js">
 <script>
 (()=>{
  const status=document.getElementById('loadLabel'),retry=document.getElementById('loadRetry');
