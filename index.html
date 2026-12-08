@@ -558,10 +558,15 @@ body.ended #showKeys{display:none}
 }
 
 /* Pickup feedback belongs to the pocket that will answer the next number key. */
-#belt #notice,#beltReceipt{position:absolute;left:auto;right:0;top:auto;bottom:calc(100% + 7px);transform:none;text-align:right;width:max-content;max-width:min(240px,38vw);
+#belt #notice,#beltReceipt,#boundaryHint{position:absolute;left:auto;right:0;top:auto;bottom:calc(100% + 7px);transform:none;text-align:right;width:max-content;max-width:min(240px,38vw);
  padding:4px 5px 4px 20px;background:linear-gradient(90deg,transparent,#151712e8 24%,#191b14ed 88%,transparent);
  color:#f4e6c8;text-shadow:0 1px 3px #080a08;font:600 13px/1.35 var(--serif);pointer-events:none}
 #belt #notice:empty,#beltReceipt:empty{display:none}
+#wallWarning{position:absolute;z-index:2;left:50%;top:61%;transform:translateX(-50%);pointer-events:none;
+ padding:5px 24px;color:#ffe1af;font:600 clamp(15px,2.8vmin,20px)/1.4 var(--serif);white-space:nowrap;
+ text-shadow:0 1px 3px #100d09;background:linear-gradient(90deg,transparent,#171710ea 28%,#171710ea 72%,transparent)}
+#wallWarning:empty,body:not(.play) #wallWarning,body:has(dialog[open]) #wallWarning,
+#wallWarning:not(:empty)~#belt #boundaryHint,#belt:has(#notice:not(:empty),#beltReceipt:not(:empty)) #boundaryHint{display:none}
 #belt .slot.denied kbd{background:#d7ad82}
 #belt .slot.denied .item{color:#ffd7b1}
 #belt .slot.received kbd{background:linear-gradient(120deg,#fff1c9,#d7ae66)}
@@ -576,7 +581,7 @@ body.ended #showKeys{display:none}
   border-radius:3px;box-shadow:0 2px #594a33;text-shadow:none;font:700 13px/1.1 Georgia,serif}
 }
 @media(pointer:coarse){
- #belt #notice,#beltReceipt{max-width:min(190px,35dvmax);font-size:11px;bottom:calc(100% + 3px)}
+ #belt #notice,#beltReceipt,#boundaryHint{max-width:min(190px,35dvmax);font-size:11px;bottom:calc(100% + 3px)}
  #openBox:enabled{color:#ffedc9;border-color:#d1ae73;background:radial-gradient(circle at 35% 24%,#796549ef,#423c2bed 66%,#201e18);
   box-shadow:inset 0 0 0 2px #302a20,0 2px 7px #0a0c09aa}
 }
@@ -649,7 +654,8 @@ body.ended #showKeys{display:none}
    <button type="button" id="openBox" disabled><svg aria-hidden="true"><use href="#icon-coffer"/></svg><span>开箱</span></button>
   </div>
  </div>
- <div id="belt" aria-label="道具栏"><small>持有道具</small><div id="notice" role="status" aria-atomic="true"></div><div id="beltReceipt" role="status" aria-atomic="true"></div><div class="slots">
+ <div id="wallWarning" role="status" aria-atomic="true"></div>
+ <div id="belt" aria-label="道具栏"><small>持有道具</small><span id="boundaryHint" hidden>外墙无法穿过</span><div id="notice" role="status" aria-atomic="true"></div><div id="beltReceipt" role="status" aria-atomic="true"></div><div class="slots">
   <span class="slot"><img class="kitPouch" src="assets/belt-pouch-web.webp" alt=""><kbd>1</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
   <span class="slot"><img class="kitPouch" src="assets/belt-pouch-web.webp" alt=""><kbd>2</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
   <span class="slot"><img class="kitPouch" src="assets/belt-pouch-web.webp" alt=""><kbd>3</kbd><canvas class="token" width="96" height="96" aria-hidden="true"></canvas><span class="item">空</span></span>
@@ -703,29 +709,29 @@ body.ended #showKeys{display:none}
  </dl>
  <button id="closeKeys" type="submit" autofocus>继续游戏 <kbd>Esc</kbd></button></form>
 </dialog>
-<link rel="preload" as="script" id="courtyardBoot" href="static/28bce87715d1/courtyard-preload.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-roles.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/role-display.js">
+<link rel="preload" as="script" id="courtyardBoot" href="static/3eaeabcd5a2c/courtyard-preload.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-roles.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/role-display.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/three.min.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/foley-atlas.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/vigil-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-audio.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-audio.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/meshopt-decoder.js">
 <link rel="preload" as="script" data-courtyard-script href="vendor/gltf-loader.min.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/role-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/clockmaker-motion.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/gatekeeper-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/role-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/clockmaker-motion.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/gatekeeper-motion.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-stone-web.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/courtyard-ivy-web.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-surfaces.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-architecture.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-buff-effects.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-guide.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-surfaces.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-architecture.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-buff-effects.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-guide.js">
 <link rel="preload" as="script" data-courtyard-script href="assets/field-relics.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-chests.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-fog.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/courtyard-beacon.js">
-<link rel="preload" as="script" data-courtyard-script href="static/28bce87715d1/game.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-chests.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-fog.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/courtyard-beacon.js">
+<link rel="preload" as="script" data-courtyard-script href="static/3eaeabcd5a2c/game.js">
 <script>
 (()=>{
  for(const picture of document.querySelectorAll('picture')){
